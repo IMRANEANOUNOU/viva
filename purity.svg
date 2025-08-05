@@ -1,0 +1,17 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Water drop shape representing purity -->
+  <path d="M32 8C32 8 48 24 48 36C48 44.8366 41.1634 52 32 52C22.8366 52 16 44.8366 16 36C16 24 32 8 32 8Z" fill="#87CEEB" stroke="#4682B4" stroke-width="2"/>
+  
+  <!-- Inner highlight for glass-like effect -->
+  <ellipse cx="28" cy="28" rx="6" ry="8" fill="#B0E0E6" opacity="0.6"/>
+  
+  <!-- Small bubbles for purity effect -->
+  <circle cx="26" cy="38" r="2" fill="#FFFFFF" opacity="0.8"/>
+  <circle cx="36" cy="34" r="1.5" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="30" cy="44" r="1" fill="#FFFFFF" opacity="0.9"/>
+  
+  <!-- Sparkle elements -->
+  <path d="M38 22L40 20L42 22L40 24Z" fill="#FFFFFF"/>
+  <path d="M22 30L23 29L24 30L23 31Z" fill="#FFFFFF"/>
+</svg>
+

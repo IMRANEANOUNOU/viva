@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Viva Organics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f6f3;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #8B4513;
+            text-decoration: none;
+        }
+
+        .logo::before {
+            content: "🌿";
+            margin-right: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #8B4513;
+            background-color: rgba(139, 69, 19, 0.1);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 100px;
+            padding: 2rem 0;
+        }
+
+        .hero-section {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #f8f6f3 0%, #e8e2d5 100%);
+            margin-bottom: 4rem;
+            border-radius: 20px;
+        }
+
+        .hero-section h1 {
+            font-size: 3rem;
+            color: #8B4513;
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        .hero-section p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Products Grid */
+        .products-section {
+            padding: 2rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #8B4513;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(45deg, #D2B48C, #F4A460);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="rgba(255,255,255,0.3)"/><circle cx="80" cy="40" r="1.5" fill="rgba(255,255,255,0.2)"/><circle cx="40" cy="80" r="1" fill="rgba(255,255,255,0.4)"/></svg>');
+        }
+
+        .product-info {
+            padding: 2rem;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            color: #8B4513;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: #8B4513;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+
+        .product-features li {
+            padding: 0.25rem 0;
+            color: #666;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .product-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #8B4513;
+            font-weight: bold;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #8B4513, #A0522D);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(139, 69, 19, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            padding: 0.75rem 1.5rem;
+            border: 2px solid #8B4513;
+            background: transparent;
+            color: #8B4513;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: #8B4513;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background: #8B4513;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: #F4A460;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .categories {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .product-card:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">Viva Organics</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#benefits">Benefits</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero-section">
+            <h1>Our Premium Products</h1>
+            <p>Discover our carefully curated collection of 100% organic Moroccan beauty products, sourced directly from the heart of Morocco.</p>
+        </section>
+
+        <section class="products-section">
+            <h2 class="section-title">Featured Products</h2>
+            
+            <div class="categories">
+                <button class="category-btn active" onclick="filterProducts('all')">All Products</button>
+                <button class="category-btn" onclick="filterProducts('argan')">Argan Oil</button>
+                <button class="category-btn" onclick="filterProducts('skincare')">Skincare</button>
+                <button class="category-btn" onclick="filterProducts('haircare')">Hair Care</button>
+                <button class="category-btn" onclick="filterProducts('traditional')">Traditional</button>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <div class="product-card" data-category="argan">
+                    <div class="product-image">🫒</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Pure Argan Oil</h3>
+                        <p class="product-description">100% organic, cold-pressed argan oil from the Moroccan Argan trees. Perfect for skin and hair nourishment.</p>
+                        <div class="product-price">$29.99</div>
+                        <ul class="product-features">
+                            <li>100% Pure & Organic</li>
+                            <li>Cold-Pressed</li>
+                            <li>Rich in Vitamin E</li>
+                            <li>Anti-aging properties</li>
+                        </ul>
+                        <button class="btn">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="skincare">
+                    <div class="product-image">🧴</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Argan Face Serum</h3>
+                        <p class="product-description">Lightweight facial serum enriched with argan oil and natural botanicals for radiant, youthful skin.</p>
+                        <div class="product-price">$39.99</div>
+                        <ul class="product-features">
+                            <li>Fast-absorbing formula</li>
+                            <li>Reduces fine lines</li>
+                            <li>Hydrates deeply</li>
+                            <li>Natural botanicals</li>
+                        </ul>
+                        <button class="btn">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="haircare">
+                    <div class="product-image">💆‍♀️</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Argan Hair Treatment</h3>
+                        <p class="product-description">Intensive hair treatment that repairs, strengthens, and adds shine to damaged hair.</p>
+                        <div class="product-price">$34.99</div>
+                        <ul class="product-features">
+                            <li>Repairs damaged hair</li>
+                            <li>Adds natural shine</li>
+                            <li>Strengthens hair follicles</li>
+                            <li>Reduces frizz</li>
+                        </ul>
+                        <button class="btn">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="traditional">
+                    <div class="product-image">🧼</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Moroccan Black Soap</h3>
+                        <p class="product-description">Traditional Moroccan black soap made with olive oil and eucalyptus for deep cleansing and exfoliation.</p>
+                        <div class="product-price">$19.99</div>
+                        <ul class="product-features">
+                            <li>Deep cleansing</li>
+                            <li>Natural exfoliation</li>
+                            <li>Olive oil enriched</li>
+                            <li>Traditional recipe</li>
+                        </ul>
+                        <button class="btn">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="skincare">
+                    <div class="product-image">🏺</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Ghassoul Clay Mask</h3>
+                        <p class="product-description">Pure Moroccan ghassoul clay mask that purifies, detoxifies, and rejuvenates your skin naturally.</p>
+                        <div class="product-price">$24.99</div>
+                        <ul class="product-features">
+                            <li>100% Natural clay</li>
+                            <li>Purifies pores</li>
+                            <li>Detoxifies skin</li>
+                            <li>Mineral-rich</li>
+                        </ul>
+                        <button class="btn">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="argan">
+                    <div class="product-image">✨</div>
+                    <div class="product-info">
+                        <h3 class="product-title">Argan Beauty Set</h3>
+                        <p class="product-description">Complete beauty set including pure argan oil, face serum, and hair treatment for the ultimate Moroccan beauty experience.</p>
+                        <div class="product-price">$89.99</div>
+                        <ul class="product-features">
+                            <li>Complete beauty routine</li>
+                            <li>Save 25% vs individual</li>
+                            <li>Perfect gift set</li>
+                            <li>Premium packaging</li>
+                        </ul>
+                        <button class="btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p>Phone: +212 614-955626</p>
+                    <p>Phone: +212 614-952345</p>
+                    <p>Email: imraneanounou37@gmail.com</p>
+                    <p>Email: i.anounou0014@uca.ac.ma</p>
+                </div>
+                <div class="footer-section">
+                    <h3>About Viva Organics</h3>
+                    <p>Premium Moroccan beauty products sourced directly from Morocco. Specializing in 100% organic argan oil and traditional beauty treatments.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Follow Us</h3>
+                    <p>Stay connected for the latest updates and beauty tips from Morocco.</p>
+                </div>
+            </div>
+            <p>&copy; 2024 Viva Organics. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.category-btn');
+            
+            // Update active button
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Filter products
+            products.forEach(product => {
+                if (category === 'all' || product.dataset.category === category) {
+                    product.style.display = 'block';
+                    product.style.animation = 'fadeInUp 0.6s ease forwards';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+
+        // Add smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add cart functionality (basic)
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const productTitle = this.closest('.product-card').querySelector('.product-title').textContent;
+                alert(`${productTitle} added to cart!`);
+                
+                // Add visual feedback
+                this.style.background = '#4CAF50';
+                this.textContent = 'Added!';
+                
+                setTimeout(() => {
+                    this.style.background = 'linear-gradient(135deg, #8B4513, #A0522D)';
+                    this.textContent = 'Add to Cart';
+                }, 2000);
+            });
+        });
+    </script>
+</body>
+</html>
+

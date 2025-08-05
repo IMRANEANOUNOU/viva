@@ -1,0 +1,13 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Shield shape representing authenticity and trust -->
+  <path d="M32 4L48 12V28C48 40 40 50 32 56C24 50 16 40 16 28V12L32 4Z" fill="#8B4513" stroke="#654321" stroke-width="2"/>
+  
+  <!-- Checkmark symbol for verification -->
+  <path d="M24 30L30 36L42 24" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Small decorative elements -->
+  <circle cx="32" cy="20" r="2" fill="#D4AF37"/>
+  <circle cx="26" cy="42" r="1.5" fill="#D4AF37"/>
+  <circle cx="38" cy="42" r="1.5" fill="#D4AF37"/>
+</svg>
+

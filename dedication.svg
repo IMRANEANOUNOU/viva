@@ -1,0 +1,15 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Heart shape representing dedication and passion -->
+  <path d="M32 52C32 52 8 36 8 22C8 16 12 12 18 12C22 12 26 14 32 20C38 14 42 12 46 12C52 12 56 16 56 22C56 36 32 52 32 52Z" fill="#DC143C" stroke="#B22222" stroke-width="2"/>
+  
+  <!-- Inner highlight -->
+  <path d="M32 46C32 46 14 32 14 22C14 18 16 16 20 16C22 16 24 17 32 24C40 17 42 16 44 16C48 16 50 18 50 22C50 32 32 46 32 46Z" fill="#FF6B6B" opacity="0.7"/>
+  
+  <!-- Small decorative stars around the heart -->
+  <path d="M20 8L21 10L23 9L22 11L24 12L22 13L23 15L21 14L20 16L19 14L17 15L18 13L16 12L18 11L17 9L19 10Z" fill="#FFD700"/>
+  <path d="M44 8L45 10L47 9L46 11L48 12L46 13L47 15L45 14L44 16L43 14L41 15L42 13L40 12L42 11L41 9L43 10Z" fill="#FFD700"/>
+  
+  <!-- Small heart accent -->
+  <path d="M32 28C32 28 28 24 28 22C28 21 29 20 30 20C31 20 32 21 32 22C32 21 33 20 34 20C35 20 36 21 36 22C36 24 32 28 32 28Z" fill="#FFFFFF" opacity="0.8"/>
+</svg>
+
