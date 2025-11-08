@@ -2,7 +2,7 @@
 $host = 'localhost';
 $db = 'viva_organics';
 $user = 'root';
-$pass = 'mysql';
+$pass = '';
 $charset = 'utf8mb4';
 
 $dsn = "mysql:host=$host;dbname=$db;charset=$charset";
