@@ -2,7 +2,9 @@
 require_once 'session_check.php';
 require_once 'config.php';
 
+
 header('Content-Type: application/json');
+
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $productId = $_POST['product_id'] ?? null;
@@ -19,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
     }
 
-    try {
+    
         // Check if product already exists in basket
         $stmt = $pdo->prepare("SELECT id, quantity FROM basket WHERE user_id = ? AND product_id = ?");
         $stmt->execute([$userId, $productId]);
@@ -34,12 +36,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $pdo->prepare("INSERT INTO basket (user_id, product_id, quantity) VALUES (?, ?, 1)");
             $success = $stmt->execute([$userId, $productId]);
         }
-
+        
         echo json_encode(['success' => $success]);
-    } catch (PDOException $e) {
-        error_log("Database error adding to basket: " . $e->getMessage());
-        echo json_encode(['success' => false, 'message' => 'Database error. Please try again later.']);
-    }
 } else {
     echo json_encode(['success' => false, 'message' => 'Invalid request method.']);
 }

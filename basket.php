@@ -19,7 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     $quantity = $_POST['quantity'] ?? null;
     $action = $_POST['action'];
 
-    try {
         if ($action === 'update_quantity') {
             if (empty($itemId) || !is_numeric($itemId)) {
                 echo json_encode(['success' => false, 'message' => 'Invalid item ID.']);
@@ -43,10 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         } else {
             echo json_encode(['success' => false, 'message' => 'Invalid action.']);
         }
-    } catch (PDOException $e) {
-        error_log("Database error in basket update: " . $e->getMessage());
-        echo json_encode(['success' => false, 'message' => 'Database error. Please try again later.']);
-    }
+    
     exit();
 }
 
@@ -57,7 +53,7 @@ $total = 0;
 $orderDetails = [];
 
 if ($userId) {
-    try {
+   
         $stmt = $pdo->prepare("SELECT b.id, b.product_id, b.quantity, p.name, p.price, p.image_url 
                                FROM basket b 
                                JOIN products p ON b.product_id = p.id 
@@ -74,10 +70,7 @@ if ($userId) {
                 'quantity' => $item['quantity']
             ];
         }
-    } catch (PDOException $e) {
-        error_log("Database error fetching basket items: " . $e->getMessage());
-        $error = "Error loading your basket. Please try again later.";
-    }
+    
 }
 
 // Handle checkout
@@ -85,7 +78,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['checkout_submit'])) {
     if (empty($basketItems)) {
         $error = "Your basket is empty. Please add some products before checking out.";
     } else {
-        try {
+        
             // Get user details from database
             $stmt = $pdo->prepare("SELECT full_name, email, phone FROM users WHERE id = ?");
             $stmt->execute([$userId]);
@@ -116,24 +109,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['checkout_submit'])) {
 
             $pdo->commit();
 
-            // Prepare order details for email
-            $orderItems = "";
-            foreach ($orderDetails as $item) {
-                $orderItems .= "- {$item['name']} (Qty: {$item['quantity']}) - $" . number_format($item['price'], 2) . " each\n";
-            }
+           
 
 
             // Redirect to orders page
             header("Location: orders.php?success=1");
             exit();
-
-        } catch (Exception $e) {
-            if (isset($pdo) && $pdo->inTransaction()) {
-                $pdo->rollBack();
-            }
-            error_log("Error processing order: " . $e->getMessage());
-            $error = "Error processing your order. Please try again later.";
-        }
     }
 }
 ?>

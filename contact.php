@@ -142,8 +142,8 @@
                 placeholder="Tell us about your inquiry, product interests, or any questions you have about our organic Moroccan beauty products..."
                 required></textarea>
             </div>
-            <input type="hidden" name="_captcha" value="false"> <!-- Disable Captcha -->
-            <input type="hidden" name="_template" value="table"> <!-- Format email as table -->
+            <input type="hidden" name="_captcha" value="false"> 
+            <input type="hidden" name="_template" value="table">
             <button type="submit" class="submit-btn" id="submit-btn">
               Send Message
             </button>
@@ -188,7 +188,6 @@
   <?php include "footer.php" ?>
 
   <script>
-
     successMessage.style.display = 'none';
     errorMessage.style.display = 'none';
     const formData = new FormData(contactForm);

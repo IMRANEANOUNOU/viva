@@ -18,9 +18,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $_SESSION['user_email'] = $user['email'];
     $_SESSION['user_name'] = $user['full_name'];
 
-    // Add this line to set admin status
     $_SESSION['is_admin'] = $user['is_admin'] ?? 0;
-    // Set remember me cookie if checked
+
+    
     if (isset($_POST['remember'])) {
       $cookie_value = base64_encode($user['id'] . ':' . hash('sha256', $user['password']));
       setcookie('remember_me', $cookie_value, time() + (30 * 24 * 60 * 60), '/');
@@ -33,7 +33,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
 }
 
-// Check for registration success message
 if (isset($_GET['registered'])) {
   $success = "Registration successful! Please login.";
 }

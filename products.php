@@ -2,17 +2,9 @@
 require_once 'session_check.php';
 require_once 'config.php';
 
-// Fetch products
-try {
     $stmt = $pdo->query("SELECT * FROM products");
     $products = $stmt->fetchAll();
-} catch (PDOException $e) {
-    // Log the error for debugging purposes
-    error_log("Database error fetching products: " . $e->getMessage());
-    // Display a user-friendly error message
-    $products = []; // Ensure $products is an empty array to prevent errors in the loop
-    echo "<p style=\"color: red;\">Error loading products. Please try again later.</p>";
-}
+
 ?>
 
 <!DOCTYPE html>
@@ -188,7 +180,7 @@ try {
                             <h3 class="product-name"><?php echo htmlspecialchars($product['name']); ?></h3>
                             <p class="product-description"><?php echo htmlspecialchars($product['description']); ?></p>
                             <div class="product-footer">
-                                <span class="product-price">$<?php echo number_format($product['price'], 2); ?></span>
+                                <span class="product-price"><?php echo number_format($product['price'], 2); ?> DH</span>
                                 <button class="add-to-basket" data-product-id="<?php echo $product['id']; ?>">Add to
                                     Basket</button>
                             </div>

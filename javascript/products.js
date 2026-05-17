@@ -7,18 +7,18 @@ const products = [
         category: "Face & Body Oil",
         price: 29.99,
         originalPrice: 39.99,
-        image: "https://i.pinimg.com/1200x/f9/52/bd/f952bd0787b80c9d210221d0a19dea65.jpg",
+        image: "oriental/1.png",
         badge: "Bestseller",
         description: "100% organic, cold-pressed argan oil from Morocco. Perfect for skin, hair, and nails with anti-aging properties."
        
     },
     {
         id: 2,
-        name: "Moroccan Black Soap",
+        name: "Moroccan Rose water",
         category: "Body Care",
         price: 19.99,
         originalPrice: 24.99,
-        image: "https://i.pinimg.com/736x/e5/a3/a9/e5a3a964835d6c53f9537fdf96dafe32.jpg",
+        image: "oriental/2.png",
         badge: "",
         description: "Traditional Beldi soap made from olive oil and eucalyptus. Deeply cleanses and exfoliates for smooth, radiant skin."
        
@@ -29,18 +29,18 @@ const products = [
         category: "Face Care",
         price: 24.99,
         originalPrice: 29.99,
-        image: "https://i.pinimg.com/1200x/7c/03/89/7c0389dadaf0241bd82936e6b5c5fb05.jpg",
+        image: "oriental/3.png",
         badge: "New",
         description: "Pure Moroccan rhassoul clay from the Atlas Mountains. Natural detox and purifying face mask for all skin types."
         
     },
     {
         id: 4,
-        name: "Moroccan Rose Water",
+        name: "Moroccan COCO oil",
         category: "Toner & Mist",
         price: 16.99,
         originalPrice: 21.99,
-        image: "https://i.pinimg.com/1200x/ca/8c/3d/ca8c3d76e00f101461882b416c441abb.jpg",
+        image: "oriental/4.png",
         badge: "",
         description: "Pure rose water distilled from Damask roses in the Valley of Roses. Natural toner and refreshing mist."
         
@@ -51,18 +51,18 @@ const products = [
         category: "Premium Oil",
         price: 89.99,
         originalPrice: 109.99,
-        image: "https://i.pinimg.com/736x/b8/65/e1/b865e14a600e8dcdbeb159ca8baf14ed.jpg",
+        image: "oriental/5.png",
         badge: "Premium",
         description: "Rare and precious oil extracted from prickly pear cactus seeds. Rich in vitamin E and antioxidants for mature skin."
         
     },
     {
         id: 6,
-        name: "Argan Hair Mask",
+        name: "Black Soap",
         category: "Hair Care",
         price: 34.99,
         originalPrice: 42.99,
-        image: "https://i.pinimg.com/1200x/7e/4a/46/7e4a46f4100572403695b89dcb851146.jpg",
+        image: "oriental/6.png",
         badge: "",
         description: "Intensive hair treatment enriched with argan oil and natural herbs. Repairs damaged hair and adds shine."
     },
@@ -72,7 +72,7 @@ const products = [
         category: "Moisturizer",
         price: 45.99,
         originalPrice: 59.99,
-        image: "https://i.pinimg.com/1200x/09/ac/07/09ac078fff908e170253a51e3205884a.jpg",
+        image: "oriental/7.png",
         badge: "Bestseller",
         description: "Luxurious face cream blending Moroccan saffron and wild honey for brightening and intense hydration."
        
@@ -83,7 +83,7 @@ const products = [
         category: "Multi-Purpose Oil",
         price: 32.99,
         originalPrice: 39.99,
-        image: "https://i.pinimg.com/736x/0e/2a/34/0e2a34c363db073b874240a87c69340d.jpg",
+        image: "oriental/8.png",
         badge: "",
         description: "Traditional Moroccan oil blend with argan, almond and olive oils for head-to-toe nourishment."
        
@@ -94,17 +94,17 @@ const products = [
         category: "Body Care",
         price: 18.99,
         originalPrice: 22.99,
-        image: "https://i.pinimg.com/736x/a5/94/e8/a594e8b9c99d730bc66f69db78afe1b1.jpg",
+        image: "oriental/9.png",
         badge: "Eco-Friendly",
         description: "Handmade soap with Atlas cedarwood essential oil for its antiseptic and aromatic properties."
     },
     {
         id: 10,
-        name: "Gold & Argan Eye Serum",
+        name: "Gold & Gel Douche",
         category: "Eye Care",
         price: 54.99,
         originalPrice: 69.99,
-        image: "https://i.pinimg.com/736x/e5/40/a8/e540a888958cd35806eb967675aa969e.jpg",
+        image: "oriental/10.png",
         badge: "Premium",
         description: "Luxury eye treatment combining 24k gold flakes with pure argan oil to reduce dark circles and puffiness."
     },
@@ -114,7 +114,7 @@ const products = [
         category: "Bath Accessories",
         price: 12.99,
         originalPrice: 15.99,
-        image: "https://i.pinimg.com/736x/e8/a2/6f/e8a26f4e2405822b55bc6152b5b11b38.jpg",
+        image: "oriental/11.png",
         badge: "",
         description: "Authentic Moroccan hammam glove for deep exfoliation and silky smooth skin."
     },

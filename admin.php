@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $order_id = (int) $_POST['order_id'];
         $action = $_POST['action'];
 
-        try {
+        
             if ($action === 'confirm') {
                 // Update order status to confirmed
                 $stmt = $pdo->prepare("UPDATE orders SET status = 'confirmed' WHERE id = ?");
@@ -29,17 +29,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt->execute([$order_id]);
                 $success = "Order #$order_id has been deleted successfully.";
             }
-        } catch (PDOException $e) {
-            error_log("Database error: " . $e->getMessage());
-            $error = "Error processing order action. Please try again later.";
-        }
+        
     }
 }
 
 // Fetch all orders with user information
 $orders = [];
 $statusFilter = $_GET['status'] ?? ''; // Get status from URL
-try {
+
     $sql = "
         SELECT o.*, u.full_name, u.email, u.phone
         FROM orders o
@@ -58,10 +55,6 @@ try {
     $stmt = $pdo->prepare($sql);
     $stmt->execute($params);
     $orders = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (PDOException $e) {
-    error_log("Database error fetching orders: " . $e->getMessage());
-    $error = "Error loading orders. Please try again later.";
-}
 
 ?>
 <!DOCTYPE html>

@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 } elseif ($new_password !== $confirm_password) {
                     $error = 'New passwords do not match.';
                 } else {
-                    // Update with new password
+                    // upadate  new password
                     $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
                     $stmt = $pdo->prepare("UPDATE users SET full_name = ?, email = ?, phone = ?, password = ? WHERE id = ?");
                     $stmt->execute([$full_name, $email, $phone, $hashed_password, $_SESSION['user_id']]);
